@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Kitty Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb7c5 0%, #ffe4ec 30%, #fff0f5 60%, #ffc0cb 100%);
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', cursive, sans-serif;
+    }
+
+    .calculator {
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(255, 105, 180, 0.3),
+                  0 0 0 4px #ff69b4,
+                  inset 0 2px 0 rgba(255, 255, 255, 0.9);
+      border: 2px solid #ffb6c1;
+      position: relative;
+    }
+
+    .calculator::before {
+      content: '♥';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      color: #ff69b4;
+      text-shadow: 0 2px 4px rgba(255, 105, 180, 0.4);
+    }
+
+    .calc-header {
+      text-align: center;
+      color: #ff69b4;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .display {
+      background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 100%);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: right;
+      min-height: 80px;
+      border: 2px solid #ffb6c1;
+      box-shadow: inset 0 2px 8px rgba(255, 182, 193, 0.5);
+    }
+
+    .display-expression {
+      color: #ff69b4;
+      font-size: 14px;
+      min-height: 20px;
+      margin-bottom: 4px;
+    }
+
+    .display-value {
+      color: #c71585;
+      font-size: 2.5rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      border: 2px solid transparent;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .btn-number {
+      background: linear-gradient(180deg, #ffffff 0%, #ffe4ec 100%);
+      color: #c71585;
+      border-color: #ffb6c1;
+      box-shadow: 0 4px 0 #ffb6c1;
+    }
+
+    .btn-number:hover {
+      background: linear-gradient(180deg, #fff5f8 0%, #ffc0cb 100%);
+      box-shadow: 0 4px 0 #ff69b4, 0 0 20px rgba(255, 105, 180, 0.2);
+    }
+
+    .btn-operator {
+      background: linear-gradient(180deg, #ffb6c1 0%, #ff69b4 100%);
+      color: #ffffff;
+      border-color: #ff1493;
+      box-shadow: 0 4px 0 #db7093;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .btn-operator:hover {
+      background: linear-gradient(180deg, #ffc0cb 0%, #ff85a2 100%);
+      box-shadow: 0 4px 0 #ff69b4, 0 0 25px rgba(255, 105, 180, 0.4);
+    }
+
+    .btn-clear {
+      background: linear-gradient(180deg, #ff6b8a 0%, #e91e63 100%);
+      color: #ffffff;
+      border-color: #c2185b;
+      box-shadow: 0 4px 0 #ad1457;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .btn-clear:hover {
+      background: linear-gradient(180deg, #ff85a2 0%, #f06292 100%);
+      box-shadow: 0 4px 0 #e91e63, 0 0 25px rgba(233, 30, 99, 0.4);
+    }
+
+    .btn-equals {
+      background: linear-gradient(180deg, #ff69b4 0%, #ff1493 100%);
+      color: #ffffff;
+      border-color: #c71585;
+      box-shadow: 0 4px 0 #db7093;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      font-size: 1.4rem;
+    }
+
+    .btn-equals:hover {
+      background: linear-gradient(180deg, #ff85c1 0%, #ff69b4 100%);
+      box-shadow: 0 4px 0 #ff1493, 0 0 30px rgba(255, 20, 147, 0.5);
+    }
+
+    .btn-zero {
+      grid-column: span 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="calc-header">⋆‧˚ ꕤ ♡ ꕤ ˚‧⋆</div>
+    <div class="display">
+      <div class="display-expression" id="expression"></div>
+      <div class="display-value" id="display">0</div>
+    </div>
+    <div class="buttons">
+      <button class="btn-clear" onclick="clearAll()">C</button>
+      <button class="btn-operator" onclick="appendOperator('(')">(</button>
+      <button class="btn-operator" onclick="appendOperator(')')">)</button>
+      <button class="btn-operator" onclick="appendOperator('/')">÷</button>
+      <button class="btn-number" onclick="appendNumber('7')">7</button>
+      <button class="btn-number" onclick="appendNumber('8')">8</button>
+      <button class="btn-number" onclick="appendNumber('9')">9</button>
+      <button class="btn-operator" onclick="appendOperator('*')">×</button>
+      <button class="btn-number" onclick="appendNumber('4')">4</button>
+      <button class="btn-number" onclick="appendNumber('5')">5</button>
+      <button class="btn-number" onclick="appendNumber('6')">6</button>
+      <button class="btn-operator" onclick="appendOperator('-')">−</button>
+      <button class="btn-number" onclick="appendNumber('1')">1</button>
+      <button class="btn-number" onclick="appendNumber('2')">2</button>
+      <button class="btn-number" onclick="appendNumber('3')">3</button>
+      <button class="btn-operator" onclick="appendOperator('+')">+</button>
+      <button class="btn-number btn-zero" onclick="appendNumber('0')">0</button>
+      <button class="btn-number" onclick="appendDecimal()">.</button>
+      <button class="btn-equals" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const displayEl = document.getElementById('display');
+    const expressionEl = document.getElementById('expression');
+
+    let currentValue = '0';
+    let expression = '';
+
+    function updateDisplay() {
+      displayEl.textContent = currentValue || '0';
+      expressionEl.textContent = expression;
+    }
+
+    function appendNumber(num) {
+      if (currentValue === '0' && num !== '.') {
+        currentValue = num;
+      } else {
+        currentValue += num;
+      }
+      updateDisplay();
+    }
+
+    function appendDecimal() {
+      const lastNum = currentValue.split(/[+\-*/]/).pop();
+      if (!lastNum.includes('.')) {
+        if (lastNum === '' || /[+\-*/]$/.test(currentValue)) {
+          currentValue += '0.';
+        } else {
+          currentValue += '.';
+        }
+        updateDisplay();
+      }
+    }
+
+    function appendOperator(op) {
+      const symbols = { '*': '×', '/': '÷', '-': '−' };
+      const displayOp = symbols[op] || op;
+
+      if (op === '(' || op === ')') {
+        currentValue += op;
+      } else {
+        if (currentValue && currentValue !== '0') {
+          expression += (expression ? ' ' : '') + currentValue + ' ' + displayOp + ' ';
+          currentValue = '';
+        } else if (expression && /[+\-*/×÷−]$/.test(expression.trim())) {
+          expression = expression.trim().slice(0, -1) + ' ' + displayOp + ' ';
+        }
+      }
+      updateDisplay();
+    }
+
+    function clearAll() {
+      currentValue = '0';
+      expression = '';
+      updateDisplay();
+    }
+
+    function calculate() {
+      let calcExpr = (expression + ' ' + currentValue).trim();
+      if (!calcExpr) return;
+      calcExpr = calcExpr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+      try {
+        const result = Function('"use strict"; return (' + calcExpr + ')')();
+        currentValue = String(Number.isInteger(result) ? result : parseFloat(result.toFixed(10)));
+        expression = '';
+        updateDisplay();
+      } catch (e) {
+        displayEl.textContent = 'Error';
+        currentValue = '0';
+        expression = '';
+      }
+    }
+  </script>
+</body>
+</html>

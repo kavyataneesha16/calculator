@@ -1,0 +1,133 @@
+:root {
+    --bg-color: #121212;
+    --calc-bg: #1e1e1e;
+    --screen-bg: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --btn-bg: #2d2d2d;
+    --btn-hover: #3d3d3d;
+    --btn-fn: #3e3e3e; /* Function buttons like AC */
+    --btn-fn-hover: #4e4e4e;
+    --btn-op: #ff9f0a; /* Operator color */
+    --btn-op-hover: #ffb03a;
+    --btn-eq: #ff9f0a;
+    --btn-eq-hover: #ffb03a;
+    --shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-primary);
+}
+
+.calculator-container {
+    padding: 20px;
+}
+
+.calculator {
+    background-color: var(--calc-bg);
+    border-radius: 20px;
+    padding: 20px;
+    width: 350px;
+    box-shadow: var(--shadow);
+}
+
+.display {
+    background-color: var(--screen-bg);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    word-break: break-all;
+}
+
+.previous-operand {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    min-height: 1.5rem;
+}
+
+.current-operand {
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    background-color: var(--btn-bg);
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    user-select: none;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:hover {
+    background-color: var(--btn-hover);
+}
+
+.btn.fn {
+    background-color: var(--btn-fn);
+    color: #ff5a5f; /* Accent for clear/delete if desired, or keep white */
+    color: var(--text-primary);
+}
+.btn.fn:hover {
+    background-color: var(--btn-fn-hover);
+}
+
+.btn.op {
+    background-color: var(--btn-op);
+    color: #fff;
+}
+.btn.op:hover {
+    background-color: var(--btn-op-hover);
+}
+
+.btn.eq {
+    background-color: var(--btn-eq);
+    color: #fff;
+}
+.btn.eq:hover {
+    background-color: var(--btn-eq-hover);
+}
+
+.btn.zero {
+    grid-column: span 2;
+    border-radius: 40px;
+    aspect-ratio: auto;
+    justify-content: flex-start;
+    padding-left: 28px;
+}
